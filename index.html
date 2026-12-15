@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Filter a sample of 300 YouTube videos by channel and publication year.">
+  <meta name="description" content="Explore views, publishing, and engagement across a 300-video YouTube sample.">
   <title>YouTube Channel Performance | Keerthana Padige</title>
-  <link rel="stylesheet" href="dashboard.css">
-  <script src="dashboard-data.js" defer></script>
-  <script src="dashboard.js" defer></script>
+  <link rel="stylesheet" href="dashboard.css?v=3">
+  <script src="dashboard-data.js?v=3" defer></script>
+  <script src="dashboard.js?v=3" defer></script>
 </head>
 <body>
   <header>
@@ -17,8 +17,10 @@
     </nav>
   </header>
   <main class="wrap">
-    <h1>YouTube Channel Performance</h1>
-    <p class="intro">A sample of 300 videos across three programming channels.</p>
+    <div class="intro">
+      <h1>YouTube Channel Performance</h1>
+      <p>Views, publishing, and engagement across a sample of 300 videos.</p>
+    </div>
     <div class="filters">
       <label for="channel">Channel
         <select id="channel"><option value="">All channels</option></select>
@@ -31,23 +33,53 @@
     <noscript><p>Enable JavaScript to use the dashboard filters.</p></noscript>
     <p id="filter-summary" class="sr-only" role="status"></p>
     <dl class="metrics">
-      <div><dt>Videos analyzed</dt><dd id="video-count">—</dd></div>
+      <div><dt>Videos</dt><dd id="video-count">—</dd></div>
       <div><dt>Channels</dt><dd id="channel-count">—</dd></div>
       <div><dt>Total views</dt><dd id="total-views">—</dd></div>
+      <div><dt>Total likes</dt><dd id="total-likes">—</dd></div>
+      <div><dt><abbr title="Total likes plus comments divided by total views">Engagement rate</abbr></dt><dd id="engagement">—</dd></div>
     </dl>
-    <section class="panel" aria-labelledby="views-title">
-      <h2 id="views-title">Views by channel</h2>
-      <ul id="views-by-channel" class="bars" aria-label="View counts by channel"></ul>
-      <p id="empty-chart" class="empty" hidden>No videos match these filters.</p>
+    <div class="visual-grid">
+      <section class="panel" aria-labelledby="views-title">
+        <h2 id="views-title">Views by channel</h2>
+        <p class="context">Select a channel to filter the dashboard.</p>
+        <ul id="views-by-channel" class="bars"></ul>
+      </section>
+      <section class="panel" aria-labelledby="publishing-title">
+        <h2 id="publishing-title">Videos by publication year</h2>
+        <p class="context" id="publishing-context">Select a year to see its monthly breakdown.</p>
+        <ul id="publishing" class="columns"></ul>
+      </section>
+      <section class="panel" aria-labelledby="engagement-title">
+        <h2 id="engagement-title">Engagement by channel</h2>
+        <p class="context">Likes plus comments divided by views.</p>
+        <ul id="engagement-by-channel" class="bars"></ul>
+      </section>
+      <section class="panel" aria-labelledby="length-title">
+        <h2 id="length-title">Average views by video length</h2>
+        <p class="context">Views per video, with the sample size for each group.</p>
+        <ul id="views-by-length" class="bars"></ul>
+      </section>
+    </div>
+    <section class="panel video-panel" aria-labelledby="top-title">
+      <div class="panel-head">
+        <h2 id="top-title">Top 5 videos</h2>
+        <label for="rank">Rank by
+          <select id="rank">
+            <option value="views">Views</option>
+            <option value="likes">Likes</option>
+            <option value="comments">Comments</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-scroll">
+        <table aria-labelledby="top-title">
+          <thead><tr><th scope="col">Video title</th><th scope="col">Channel</th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Comments</th></tr></thead>
+          <tbody id="top-videos"></tbody>
+        </table>
+      </div>
     </section>
-    <section class="panel" aria-labelledby="top-title">
-      <h2 id="top-title">Top 5 videos by views</h2>
-      <table aria-labelledby="top-title">
-        <thead><tr><th scope="col">Video title</th><th scope="col">Views</th></tr></thead>
-        <tbody id="top-videos"></tbody>
-      </table>
-    </section>
-    <p class="note">Views are the totals recorded in the dataset. The year filter selects when videos were published.</p>
+    <p class="note">Views, likes, and comments are totals recorded in the dataset. Publication dates describe when the videos were uploaded.</p>
   </main>
 </body>
 </html>

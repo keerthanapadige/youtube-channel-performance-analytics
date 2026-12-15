@@ -16,8 +16,11 @@ def main():
         {
             "channel": row["channel_name"],
             "title": row["title"],
-            "year": str(date.fromisoformat(row["published_date"]).year),
+            "published": date.fromisoformat(row["published_date"]).isoformat(),
             "views": int(row["view_count"]),
+            "likes": int(row["like_count"]),
+            "comments": int(row["comment_count"]),
+            "minutes": float(row["duration_minutes"]),
         }
         for row in rows
     ]
