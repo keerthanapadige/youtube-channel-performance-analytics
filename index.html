@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filter a sample of 300 YouTube videos by channel and publication year.">
+  <title>YouTube Channel Performance | Keerthana Padige</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard-data.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap top" aria-label="Project links">
+      <a href="https://keerthanapadige.github.io/#youtube">Keerthana Padige</a>
+      <a href="https://github.com/keerthanapadige/youtube-channel-performance-analytics">Source on GitHub</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>YouTube Channel Performance</h1>
+    <p class="intro">A sample of 300 videos across three programming channels.</p>
+    <div class="filters">
+      <label for="channel">Channel
+        <select id="channel"><option value="">All channels</option></select>
+      </label>
+      <label for="year">Publication year
+        <select id="year"><option value="">All years</option></select>
+      </label>
+      <button id="reset" type="button">Reset filters</button>
+    </div>
+    <noscript><p>Enable JavaScript to use the dashboard filters.</p></noscript>
+    <p id="filter-summary" class="sr-only" role="status"></p>
+    <dl class="metrics">
+      <div><dt>Videos analyzed</dt><dd id="video-count">—</dd></div>
+      <div><dt>Channels</dt><dd id="channel-count">—</dd></div>
+      <div><dt>Total views</dt><dd id="total-views">—</dd></div>
+    </dl>
+    <section class="panel" aria-labelledby="views-title">
+      <h2 id="views-title">Views by channel</h2>
+      <ul id="views-by-channel" class="bars" aria-label="View counts by channel"></ul>
+      <p id="empty-chart" class="empty" hidden>No videos match these filters.</p>
+    </section>
+    <section class="panel" aria-labelledby="top-title">
+      <h2 id="top-title">Top 5 videos by views</h2>
+      <table aria-labelledby="top-title">
+        <thead><tr><th scope="col">Video title</th><th scope="col">Views</th></tr></thead>
+        <tbody id="top-videos"></tbody>
+      </table>
+    </section>
+    <p class="note">Views are the totals recorded in the dataset. The year filter selects when videos were published.</p>
+  </main>
+</body>
+</html>
